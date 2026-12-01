@@ -1,0 +1,16 @@
+{
+  "name": "fieldops",
+  "short_name": "fieldops",
+  "start_url": "./#/phone",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#F7941D",
+  "icons": [
+    {
+      "src": "assets/emblem-brand.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

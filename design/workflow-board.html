@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FieldOps — Day-Ledger State Machine & Offline-Resilient GPS Trail — Architecture & Operations Surface</title>
+<style>
+  :root {
+    --bg: #111110;
+    --panel: #191816;
+    --line: #2E2C28;
+    --ink: #F2EFE9;
+    --muted: #A39E93;
+    --accent: #D97757;
+    --ok: #5CA37C;
+    --warn: #E0A84B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 36px 44px;
+    width: 1440px;
+    min-height: 900px;
+    font-variant-numeric: tabular-nums;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 15px; max-width: 960px; line-height: 1.45; }
+  .meta-right {
+    text-align: right;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+  }
+  .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+  .kpi-val { font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .kpi-note { font-size: 12px; color: var(--ok); }
+  .flow-bar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    background: var(--bg);
+  }
+  .step-idx {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    color: var(--accent);
+    font-size: 11px;
+  }
+  .arrow { color: var(--muted); font-size: 14px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .panel-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  tr:last-child td { border-bottom: none; }
+  .env-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  code {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--warn);
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="badge">OFFLINE-FIRST · 4-DIGIT STATE CODES · ZERO BLOAT</div>
+      <h1>FieldOps — Day-Ledger State Machine & Offline-Resilient GPS Trail</h1>
+      <div class="sub">Built for Real-World Dead Zones, Low-End Android Devices, and High-Density Urban Dispatch</div>
+    </div>
+    <div class="meta-right">
+      <div>LICENSE · MIT OPEN SOURCE</div>
+      <div>DATA · SYNTHETIC DEMO SEED</div>
+      <div>CONFIG · .env + ADAPTERS</div>
+    </div>
+  </div>
+  <div class="kpis"><div class="kpi"><div class="kpi-label">Native Dependencies</div><div class="kpi-val">Zero Heavy SDKs</div><div class="kpi-note">Pure Android SDK SQLite + Kotlin; no bloated cross-platform bridge</div></div><div class="kpi"><div class="kpi-label">State Representation</div><div class="kpi-val">xxyy Integers</div><div class="kpi-note">Deterministic onboarding, shift, attendance & payout states</div></div><div class="kpi"><div class="kpi-label">Dead-Zone Recovery</div><div class="kpi-val">Store & Forward</div><div class="kpi-note">`TrailDatabase.kt` buffers pings in elevators/basements & flushes FIFO</div></div><div class="kpi"><div class="kpi-label">Plugin Verification</div><div class="kpi-val">32+ Tests</div><div class="kpi-note">29 TypeScript backend suites + 3 Python geospatial/alert suites</div></div></div>
+  <div class="flow-bar"><div class="step"><span class="step-idx">01</span><span>Shift Check-In + Selfie/Attest</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">02</span><span>Continuous Trail Pings</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">03</span><span>Hub Polygon Match</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">04</span><span>Visit Completion</span></div><span class="arrow">→</span><div class="step"><span class="step-idx">05</span><span>Day-Ledger Close</span></div></div>
+  <div class="panel">
+    <div class="panel-title">Live Synthetic Control Surface · Configurable Invariants</div>
+    <table>
+      <thead><tr><th>Field Failure Mode</th><th>How `fieldops-public` Prevents It</th></tr></thead>
+      <tbody><tr><td>Mobile web tab backgrounded by Android -> GPS trail stops</td><td>7-file native `LocationTrailService` foreground service + `TrailWatchdogReceiver`</td></tr><tr><td>Technician enters basement with zero signal -> breadcrumbs lost</td><td>Local SQLite `TrailDatabase.kt` queues coordinates until HTTP 200 ack</td></tr><tr><td>Order geocoded to wrong hub -> 45-minute cross-city travel waste</td><td>`geofence_hub_validator/geo.py` checks coordinates against hub KML/JSON polygons</td></tr><tr><td>Complex customer assigned to junior rookie -> failed visit</td><td>`pre_visit_alerts/engine.py` flags special-care history inside T-90m window</td></tr></tbody>
+    </table>
+  </div>
+  <div class="env-strip">
+    <span>Configurable Inputs (.env.example):</span>
+    <code>android-shell/app/src/main/java/org/fieldops/tracker/</code><code>backend/test/</code><code>plugins/</code>
+  </div>
+</body>
+</html>

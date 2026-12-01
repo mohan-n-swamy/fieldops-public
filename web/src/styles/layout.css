@@ -1,0 +1,73 @@
+/* Layout only, copied from the design/v2 mocks (CC-01, ADM-15). Colour, type and spacing are design-system tokens; raw px are layout floors. */
+.cc-frame{min-height:100vh;background:var(--surface-page);overflow-x:auto;overflow-y:hidden}
+.cc-row{display:flex;min-width:var(--layout-desktop-min);min-height:100vh;align-items:stretch}
+.cc-main{flex:1 1 auto;min-width:780px;display:flex;flex-direction:column;background:var(--surface-page)}
+.cc-filters{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--sp-5);padding:var(--sp-4) var(--sp-6);border-bottom:var(--hairline) solid var(--border-subtle);background:var(--surface-card)}
+.cc-filters>*{flex:0 1 190px;min-width:160px}
+.cc-body{padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-6);min-width:0}
+.cc-tiles{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:var(--sp-5)}
+.cc-split{display:grid;grid-template-columns:minmax(660px,1fr) minmax(300px,340px);gap:var(--sp-6);align-items:start}
+.cc-side{display:flex;flex-direction:column;gap:var(--sp-6);min-width:300px}
+.cc-left{display:flex;flex-direction:column;gap:var(--sp-6);min-width:0}
+.cc-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.cc-list li{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4) 0;border-bottom:var(--hairline) solid var(--border-subtle)}
+.cc-list li:last-child{border-bottom:0}
+.cc-item__title{font:var(--type-label);color:var(--text-heading);margin:0}
+.cc-item__why{font:var(--type-caption);color:var(--text-muted);margin:0}
+.cc-item__act{display:flex;gap:var(--sp-4);align-items:center;flex-wrap:wrap;margin-top:var(--sp-2);font:var(--type-body-sm)}
+.cc-rail-foot{font:var(--type-caption);color:var(--text-muted);border-top:var(--hairline) solid var(--border-subtle);padding-top:var(--sp-4)}
+.cc-note{font:var(--type-caption);color:var(--text-muted);margin:0;display:flex;gap:var(--sp-3);align-items:flex-start}
+.cc-num-strong{font-weight:var(--font-weight-semibold);color:var(--text-heading)}
+/* Both lockups are in the DOM; the wrapper theme picks one, so no src swap and no aborted request. */
+.cc-logo--light{display:none}
+[data-theme="light"] .cc-logo--light{display:block}
+[data-theme="light"] .cc-logo--dark{display:none}
+.cc-logo-head{padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+
+/* ADM-15 sign-in. Signed-out page: no rail. */
+.si-page{min-width:var(--layout-desktop-min);min-height:100vh;display:flex;flex-direction:column}
+.si-top{border-bottom:var(--hairline) solid var(--border-subtle)}
+.si-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);max-width:1120px;margin:0 auto;padding:var(--sp-5) var(--sp-8);box-sizing:border-box}
+.si-wrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-8);width:100%;max-width:1120px;margin:0 auto;padding:var(--sp-9) var(--sp-8) var(--sp-6);box-sizing:border-box}
+.si-body{display:grid;grid-template-columns:minmax(480px,1fr) minmax(400px,440px);align-items:start;gap:var(--sp-8)}
+.si-about{display:flex;flex-direction:column;gap:var(--sp-6);padding-top:var(--sp-5)}
+.si-over{font:var(--type-overline);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-muted);margin:0}
+.si-title{font:var(--type-h2);color:var(--text-heading);margin:0}
+.si-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.si-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-4);align-items:start;padding:var(--sp-4) 0;border-top:var(--hairline) solid var(--border-subtle)}
+.si-list__icon{color:var(--text-heading);display:flex;padding-top:var(--sp-1)}
+.si-list__name{font:var(--type-label);color:var(--text-heading);margin:0}
+.si-list__why{font:var(--type-body-sm);color:var(--text-body);margin:0}
+.si-form{display:flex;flex-direction:column;gap:var(--sp-5);padding-top:var(--sp-4)}
+.si-help{display:flex;flex-direction:column;gap:var(--sp-3);font:var(--type-body-sm);color:var(--text-body);margin:0}
+.si-help p{margin:0}
+.si-foot{display:flex;flex-direction:column;gap:var(--sp-5)}
+
+/* Patterns with no mock yet (Drawer, ConfirmDialog, PillFilters, ErrorLine). Composed from tokens only. Flag to Mohan: needs a design pass (U3). */
+.ui-pills{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.ui-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-1) var(--sp-4);min-height:var(--control-sm);border-radius:var(--radius-1);border:var(--hairline) solid var(--border-default);color:var(--text-body);font:var(--type-body-sm)}
+.ui-pill:hover{color:var(--text-heading);border-color:var(--border-strong)}
+.ui-pill[aria-pressed="true"]{color:var(--text-accent);border-color:var(--border-accent);box-shadow:inset 0 0 0 var(--hairline) var(--border-accent)}
+.ui-pill:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.ui-drawer{position:fixed;inset:0 0 0 auto;width:min(480px,100vw);z-index:30;display:flex;flex-direction:column;background:var(--surface-raised);border-left:var(--hairline) solid var(--border-default)}
+.ui-drawer__scrim{position:fixed;inset:0;z-index:29;background:transparent}
+.ui-drawer__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-5) var(--sp-6);border-bottom:var(--hairline) solid var(--border-subtle)}
+.ui-drawer__body{flex:1 1 auto;overflow:auto;padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-5)}
+.ui-drawer__foot{display:flex;gap:var(--sp-4);justify-content:flex-end;padding:var(--sp-5) var(--sp-6);border-top:var(--hairline) solid var(--border-subtle)}
+.ui-dialog{border:var(--hairline) solid var(--border-default);border-radius:var(--radius-2);background:var(--surface-raised);color:var(--text-body);padding:var(--sp-6);width:min(480px,calc(100vw - var(--sp-6)));max-width:none}
+.ui-dialog::backdrop{background:var(--surface-sunken);opacity:.7}
+.ui-dialog__in{display:flex;flex-direction:column;gap:var(--sp-5)}
+.ui-dialog__acts{display:flex;gap:var(--sp-4);justify-content:flex-end}
+.ui-more{display:flex;align-items:center;gap:var(--sp-4);padding-top:var(--sp-4)}
+.ui-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the mocks' search-icon padding fix, shared by every filter band */
+.cc-filters .ui-inputwrap>.ui-input{padding-left:calc(var(--sp-6) + var(--sp-4))}
+.ui-meter__value{text-align:right;font:var(--font-weight-semibold) var(--text-sm)/1.4 var(--font-brand);color:var(--text-heading)}
+.ui-pager{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);margin-top:var(--sp-5);font:var(--type-caption);color:var(--text-muted)}
+.ui-pager__btns{display:flex;gap:var(--sp-4)}
+.ui-bars{display:flex;gap:var(--sp-2);align-items:flex-end}
+.ui-bars__bar{flex:1 1 0;min-width:0}
+/* a date field keeps the native picker but is drawn like the mock: Lucide calendar at the left, the whole field opens the picker */
+.ui-inputwrap>.ui-input[type="date"]{padding-left:calc(var(--sp-6) + var(--sp-4))}
+.ui-inputwrap>.ui-input[type="date"]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}

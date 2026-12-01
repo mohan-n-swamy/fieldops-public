@@ -1,0 +1,21 @@
+{
+  "name": "fieldops-backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "migrate": "bash src/db/migrate.sh",
+    "test:s1": "vitest run -c vitest.s1.config.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.36.4",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/pg": "8.11.10",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

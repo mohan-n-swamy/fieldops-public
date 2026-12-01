@@ -1,0 +1,13 @@
+@font-face { font-family: 'Montserrat_400Regular'; src: url('/fonts/Montserrat_400Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Montserrat_600SemiBold'; src: url('/fonts/Montserrat_600SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Montserrat_700Bold'; src: url('/fonts/Montserrat_700Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansDevanagari_400Regular'; src: url('/fonts/NotoSansDevanagari_400Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansDevanagari_600SemiBold'; src: url('/fonts/NotoSansDevanagari_600SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansOriya_400Regular'; src: url('/fonts/NotoSansOriya_400Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansOriya_600SemiBold'; src: url('/fonts/NotoSansOriya_600SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansKannada_400Regular'; src: url('/fonts/NotoSansKannada_400Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansKannada_600SemiBold'; src: url('/fonts/NotoSansKannada_600SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansBengali_400Regular'; src: url('/fonts/NotoSansBengali_400Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansBengali_600SemiBold'; src: url('/fonts/NotoSansBengali_600SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansTelugu_400Regular'; src: url('/fonts/NotoSansTelugu_400Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'NotoSansTelugu_600SemiBold'; src: url('/fonts/NotoSansTelugu_600SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }

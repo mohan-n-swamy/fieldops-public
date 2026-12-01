@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "name": "fieldops-public",
+  "title": "FieldOps \u2014 Unified Field Force Platform + Thin Android GPS Tracker",
+  "description": "Unified Field Force Operations Web App + Thin Pure-Kotlin Android Background GPS Tracker APK: visit check-in/out, offline task execution, and route replay.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/fieldops-public/",
+  "repository": "https://github.com/mohan-n-swamy/fieldops-public",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/fieldops-public/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/fieldops-public/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/fieldops-public/ai-manifest.json",
+  "capabilities": [
+    "TypeScript backend (`backend/`) with integer state codes, shift attendance evaluation, GPS trail exit-episode detection, command-center feeds, and day-ledger settlement.",
+    "7-file pure-Kotlin Android GPS tracker (`android-shell/app/src/main/java/org/fieldops/tracker/`): `LocationTrailService`, `TrailDatabase`, `BootReceiver`, `TrailWatchdogReceiver`, and `MainActivity`.",
+    "Ray-cast point-in-polygon Geofence Hub Validator (`plugins/geofence_hub_validator/`) catching cross-zone dispatch errors.",
+    "Pre-Visit Special-Care Alert Engine (`plugins/pre_visit_alerts/`) with lead-window filtering and order-level deduplication.",
+    "29 pure TypeScript unit suites (`backend/test/`) + Python geospatial/Kotlin package verification tests (`tests_plugins/`)."
+  ],
+  "keywords": [
+    "field-operations",
+    "field-service-management",
+    "gps-tracker",
+    "android",
+    "kotlin",
+    "offline-first",
+    "workforce-management",
+    "react",
+    "typescript",
+    "open-source"
+  ]
+}

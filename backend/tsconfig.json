@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "esModuleInterop": true, "skipLibCheck": true,
+    "types": ["node"], "noEmit": true,
+    "baseUrl": ".", "paths": { "pg": ["node_modules/@types/pg"] }   // tools/bootstrap sits outside this folder and imports pg
+  },
+  "include": ["src", "test"]
+}

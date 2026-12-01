@@ -1,0 +1,8 @@
+/* Montserrat is the only brand typeface and carries display, body, label and mono
+   duties (golden rule 10). Weights 400, 600, 700 only.
+   No local binaries were supplied with the brand assets, so the webfont is
+   served from Google Fonts (same foundry release as the print guidelines). */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap");
+/* Icons are Lucide SVG (golden rule 11), loaded by the Icon component from
+   unpkg at runtime, not a webfont. No icon font is shipped. */
+:root{--font-brand:"Montserrat",system-ui,sans-serif;--font-mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
