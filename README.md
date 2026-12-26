@@ -1,5 +1,7 @@
 # FieldOps — Unified Field Force Platform + Thin Android GPS Tracker
 
+[![Start](https://github.com/mohan-n-swamy/fieldops-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/fieldops-public/actions/workflows/start.yml)
+
 A mobile-first field force operations platform combining a TypeScript/Drizzle shift, attendance, command-center, and day-ledger backend + web app with a 7-file pure-Kotlin Android foreground GPS tracker (`org.fieldops.tracker`), a ray-cast point-in-polygon geofence hub validator, and an idempotent pre-visit customer alert engine.
 
 ![FieldOps — Unified Field Force Platform + Thin Android GPS Tracker Overview](docs/screens/overview.png)
@@ -18,16 +20,19 @@ Building native Android/iOS screens for every field-operations workflow slows it
 - Pre-Visit Special-Care Alert Engine (`plugins/pre_visit_alerts/`) with lead-window filtering and order-level deduplication.
 - 29 pure TypeScript unit suites (`backend/test/`) + Python geospatial/Kotlin package verification tests (`tests_plugins/`).
 
-## Quickstart (Under 5 Minutes)
+## Quickstart
 
 ```bash
-git clone https://github.com/mohan-n-swamy/fieldops-public.git
-cd fieldops-public
-cp .env.example .env
-pytest -q tests_plugins/                    # verify geofence polygon engine, pre-visit alerts & Kotlin package
-cd backend && npm install && npx vitest run test/state-codes.test.ts test/trail.test.ts test/attendance-evaluate.test.ts
-# Open android-shell/ in Android Studio to build the thin org.fieldops.tracker APK
+git clone https://github.com/mohan-n-swamy/fieldops-public.git && cd fieldops-public && make start
 ```
+
+When it works, you see `3 passed` from `pytest` on `tests_plugins/` followed by `14 passed` database-free Vitest suites (`238 passed` tests) in `backend/`.
+
+Prerequisites: Python 3.10+ (with `venv` and `pip`), Node.js 20+, `npm`, `make`.
+
+Next:
+- Open `android-shell/` in Android Studio to build the `org.fieldops.tracker` APK.
+- To run the PostgreSQL integration suites in `backend/`, set `DATABASE_URL` to a disposable PostgreSQL database and run `cd backend && npm run migrate && npm test`.
 
 ## Configure for Your Organization
 

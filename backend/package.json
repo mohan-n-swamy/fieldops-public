@@ -5,6 +5,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:unit": "vitest run test/attendance-evaluate.test.ts test/attendance-service.test.ts test/c02-unit.test.ts test/c03-identity.test.ts test/c09-rules.test.ts test/c09-server.test.ts test/dayledger-queue.test.ts test/dayledger-rules.test.ts test/localblob-edge.test.ts test/logsafe.test.ts test/onboarding-rules.test.ts test/reporting-rules.test.ts test/state-codes.test.ts test/trail.test.ts",
     "migrate": "bash src/db/migrate.sh",
     "test:s1": "vitest run -c vitest.s1.config.ts"
   },

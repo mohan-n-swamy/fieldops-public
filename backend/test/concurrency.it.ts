@@ -13,7 +13,7 @@ import { LOGIN_MEMBER_OF } from '../src/wiring/db';
 import { bootstrap } from '../../tools/bootstrap/bootstrap';
 
 const url = process.env.DATABASE_URL;
-if (!url) throw new Error('DATABASE_URL is required. STOP: ask Mohan for the target database.');
+if (!url) throw new Error('DATABASE_URL is required. Set DATABASE_URL to a disposable PostgreSQL connection string before running database tests.');
 const LOGIN = 'conc_api_login', PASS = 'correct horse battery';
 let admin: Pool, pool: Pool, app: Awaited<ReturnType<typeof buildApp>>;
 let OWNER = '';

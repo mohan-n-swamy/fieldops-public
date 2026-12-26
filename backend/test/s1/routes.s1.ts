@@ -23,7 +23,7 @@ import { bootstrap, setPasswordUrl } from '../../../tools/bootstrap/bootstrap';
 const LOGIN = 's1_api_login';
 const PASS = 'correct horse battery';
 const url = process.env.DATABASE_URL;
-if (!url) throw new Error('DATABASE_URL is required. STOP: ask Mohan for the target database.');
+if (!url) throw new Error('DATABASE_URL is required. Set DATABASE_URL to a disposable PostgreSQL connection string before running database tests.');
 let admin: Pool, pool: Pool, app: Awaited<ReturnType<typeof buildApp>>;
 let OWNER = '', SUPV = '', OWNER_STAFF = '';
 const blobDir = mkdtempSync(join(tmpdir(), 's1-routes-'));
