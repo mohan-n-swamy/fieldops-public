@@ -1,5 +1,7 @@
 # FieldOps — Unified Field Force Platform + Thin Android GPS Tracker
 
+[![Start](https://github.com/mohan-n-swamy/fieldops-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/fieldops-public/actions/workflows/start.yml)
+
 A mobile-first field force operations platform combining a TypeScript/Drizzle shift, attendance, command-center, and day-ledger backend + web app with a 7-file pure-Kotlin Android foreground GPS tracker (`org.fieldops.tracker`), a ray-cast point-in-polygon geofence hub validator, and an idempotent pre-visit customer alert engine.
 
 ![FieldOps — Unified Field Force Platform + Thin Android GPS Tracker Overview](docs/screens/overview.png)
