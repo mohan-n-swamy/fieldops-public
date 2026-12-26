@@ -6,7 +6,7 @@
 #   BASELINE=0008_s1_gaps.sql  records 0001..0008 as applied without running them, then applies the rest.
 # The connecting role must be a superuser or hold CREATEROLE: 0001 creates the module roles and the btree_gist extension.
 set -euo pipefail
-: "${DATABASE_URL:?DATABASE_URL is required. STOP: ask Mohan for the target database; never guess one.}"
+: "${DATABASE_URL:?DATABASE_URL is required. Set DATABASE_URL to the target PostgreSQL connection string before running migrations.}"
 q() { psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atqc "$1"; }
 dir="$(dirname "$0")/migrations"
 tracked=$(q "select count(*) from information_schema.tables where table_schema = 'fo_meta' and table_name = 'migration'")

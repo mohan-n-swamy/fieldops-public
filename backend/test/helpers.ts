@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 
 export function dbUrl(): string {
   const url = process.env.DATABASE_URL;
-  if (!url) throw new Error('DATABASE_URL is required. STOP: ask Mohan for the target database.');
+  if (!url) throw new Error('DATABASE_URL is required. Set DATABASE_URL to a disposable PostgreSQL connection string before running database tests.');
   return url;
 }
 
